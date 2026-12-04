@@ -1,0 +1,29 @@
+# Symbols AppKit itself maps its standard NSImageName values and control glyphs to (names are API): used by every Cocoa program.
+# name<TAB>what asks for it
+plus	NSImageNameAddTemplate
+minus	NSImageNameRemoveTemplate
+ellipsis.circle	NSImageNameActionTemplate
+chevron.left	NSImageNameGoBackTemplate, NSImageNameLeftFacingTriangleTemplate
+chevron.right	NSImageNameGoForwardTemplate, NSImageNameRightFacingTriangleTemplate, submenu arrows
+chevron.up	disclosure, NSImageNameTouchBarGoUpTemplate
+chevron.down	pop-up buttons, disclosure
+chevron.up.chevron.down	pop-up button arrows
+arrow.clockwise	NSImageNameRefreshTemplate
+xmark	NSImageNameStopProgressTemplate
+xmark.circle.fill	search field cancel button
+magnifyingglass	search field, NSImageNameTouchBarSearchTemplate
+checkmark	menu item check mark
+eye	NSImageNameQuickLookTemplate
+square.and.arrow.up	NSImageNameShareTemplate
+sidebar.left	NSImageNameTouchBarSidebarTemplate, toolbar sidebar toggle
+info.circle	NSImageNameInfo
+list.bullet	NSImageNameListViewTemplate
+square.grid.2x2	NSImageNameIconViewTemplate
+rectangle.split.3x1	NSImageNameColumnViewTemplate
+gearshape	NSImageNameActionTemplate (gear), preferences
+trash	NSImageNameTrashEmpty
+folder	NSImageNameFolder
+lock	NSImageNameLockLockedTemplate
+lock.open	NSImageNameLockUnlockedTemplate
+person.crop.circle	NSImageNameUser
+bell	NSImageNameStatusAvailable family

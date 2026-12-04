@@ -74,7 +74,12 @@ SHAPES = {
     "folder.badge.gearshape": O.folder_gear, "film.fill": M.film, "doc.fill": O.doc_text, "music.note.list": M.listing,
 }
 
-for _alias, _target in {"app": "square", "camera.fill": "camera", "mic.fill": "mic", "clock.fill": "clock",
+SHAPES.update({"bolt.fill": O.bolt_fill, "grid": M.grid, "battery.25percent": O.battery_25, "music": M.music_note, "news": O.news,
+               "photos": O.photos, "siri": O.siri, "video": O.video, "rectangle.and.pencil.and.ellipsis": O.rect_pencil_ellipsis,
+               "shazam.logo.fill": O.shazam_fill, "wrench.and.screwdriver.fill": O.wrench_screwdriver})
+
+for _alias, _target in {"chevron.backward": "chevron.left", "chevron.forward": "chevron.right", "arrow.backward": "arrow.left",
+                        "arrow.forward": "arrow.right", "square.and.arrow.up.fill": "square.and.arrow.up", "app": "square", "camera.fill": "camera", "mic.fill": "mic", "clock.fill": "clock",
                         "magnifyingglass.circle": "magnifyingglass", "gear": "gearshape"}.items():
     SHAPES.setdefault(_alias, SHAPES[_target])
 

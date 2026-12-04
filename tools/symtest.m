@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * symtest CAR NAME [pointSize [glyphSize [weight]]] [-o OUT.rgba]: renders one symbol of a catalog through the system's CoreUI
+ * (CUICatalog namedVectorGlyphWithName, the call the Control Center makes) and writes the pixels; prints what CoreUI answered.
+ * Build on pearOS with the recipe in tools/build-symtest.sh. */
+#import <Foundation/Foundation.h>
+#import <CoreGraphics/CoreGraphics.h>
+#import <objc/message.h>
+#import <dlfcn.h>
+int main(int argc, char **argv)
+{
+	@autoreleasepool {
+		if (argc < 3) { printf("usage: symtest CAR NAME [pointSize [glyphSize [weight]]] [-o OUT.rgba]\n"); return 2; }
+		double pt = argc > 3 ? atof(argv[3]) : 32; long gs = argc > 4 ? atol(argv[4]) : 2, wt = argc > 5 ? atol(argv[5]) : 7;
+		NSString *out = nil; for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "-o")) out = @(argv[i + 1]);
+		if (!dlopen("/System/Library/PrivateFrameworks/CoreUI.framework/CoreUI", RTLD_NOW)) { printf("CoreUI: %s\n", dlerror()); return 1; }
+		NSError *e = nil;
+		id cat = ((id (*)(id, SEL, id, NSError **))objc_msgSend)([NSClassFromString(@"CUICatalog") alloc], sel_registerName("initWithURL:error:"), [NSURL fileURLWithPath: @(argv[1])], &e);
+		if (!cat) { printf("catalog: %s\n", e.description.UTF8String); return 1; }
+		id g = ((id (*)(id, SEL, id, double, long, long, long, long, double, id))objc_msgSend)(cat, sel_registerName("namedVectorGlyphWithName:scaleFactor:deviceIdiom:layoutDirection:glyphSize:glyphWeight:glyphPointSize:appearanceName:"), @(argv[2]), 2.0, 0L, 0L, gs, wt, pt, @"NSAppearanceNameDarkAqua");
+		printf("%s: %s\n", argv[2], g ? "found" : "NOT FOUND");
+		if (!g) return 1;
+		CGFloat k[4] = { 1, 1, 1, 1 }; CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB(); CGColorRef tint = CGColorCreate(cs, k);
+		CGImageRef img = ((CGImageRef (*)(id, SEL, id, double, CGSize))objc_msgSend)(g, sel_registerName("rasterizeImageWithTintColor:usingScaleFactor:forTargetSize:"), (__bridge id)tint, 2.0, CGSizeMake(pt, pt));
+		if (!img) { printf("no image\n"); return 1; }
+		size_t w = CGImageGetWidth(img), h = CGImageGetHeight(img);
+		printf("image %zux%zu\n", w, h);
+		if (out) {   /* raw RGBA (premultiplied), w and h as two 32-bit words first; tools/rgba2png.py makes a PNG */
+			CGContextRef c = CGBitmapContextCreate(NULL, w, h, 8, w * 4, cs, kCGImageAlphaPremultipliedLast);
+			CGContextDrawImage(c, CGRectMake(0, 0, w, h), img);
+			FILE *f = fopen(out.UTF8String, "wb"); uint32_t hd[2] = { (uint32_t)w, (uint32_t)h }; fwrite(hd, 4, 2, f); fwrite(CGBitmapContextGetData(c), 4, w * h, f); fclose(f);
+			printf("wrote %s\n", out.UTF8String);
+		}
+	}
+	return 0;
+}

@@ -319,3 +319,13 @@ def arrow_clockwise(P): P.arc(10, 10, 6.5, -70, 290); P.poly([(11, 1.8), (14, 3.
 def magnifier_plus(P): M.zoom(P, True)
 def magnifier_minus(P): M.zoom(P, False)
 def play_rect(P): M.play(P)
+
+
+def bolt_fill(P): P.fillpoly([(11.5, 2), (4.5, 11.5), (9.5, 11.5), (8.5, 18), (15.5, 8.5), (10.5, 8.5)], round_r=0.5)
+def battery_25(P): M.battery(P); P.fillrect(3.8, 8.3, 2.6, 3.4, 0.6)
+def news(P): P.rrect(3, 3.5, 14, 13, 2.2); P.line(6, 7, 14, 7); P.line(6, 10, 14, 10); P.line(6, 13, 10.5, 13)
+def photos(P): [P.circle(10 + 3.2 * math.cos(R(a)), 10 + 3.2 * math.sin(R(a)), 3, t=P.t * 0.7) for a in range(0, 360, 60)]
+def siri(P): P.circle(10, 10, 8); P.line(7, 8.5, 7, 11.5); P.line(10, 6.5, 10, 13.5); P.line(13, 8, 13, 12)
+def video(P): P.rrect(2.5, 5, 10.5, 10, 2.2); P.poly([(13, 8.8), (17.5, 6), (17.5, 14), (13, 11.2)], closed=True)
+def rect_pencil_ellipsis(P): P.rrect(2.5, 4, 15, 12, 2.2); P.line(6, 12, 13.5, 6.5); [P.dot(6 + 4 * i, 14, 0.7) for i in range(3)]
+def shazam_fill(P): P.dot(10, 10, 8.6); P.knock(); P.arc(10, 7.6, 3.2, 20, 250); P.arc(10, 12.4, 3.2, 200, -250)
