@@ -30,8 +30,8 @@ class BomWriter:
 
         def page(isleaf, idx, fwd, back, kids):          # kids: [(first u32, second u32, key bytes)]
             body = struct.pack(">HHII", isleaf, len(kids), fwd, back) + b"".join(struct.pack(">II", a, b_) for a, b_, _ in kids)
-            if fixed:
-                body += b"".join(kb for _, _, kb in kids)
+            if fixed:      # the keys start 4 bytes after the pair table (16 + 8n), as in the system's catalogs
+                body += b"\0\0\0\0" + b"".join(kb for _, _, kb in kids)
             # the allocation of a page is block_size bytes, plus the inline keys of a fixed-key tree (what CoreUI's catalogs have)
             return body.ljust(block_size + (len(kids) * keysize if fixed else 0), b"\0")
 
@@ -47,6 +47,24 @@ class BomWriter:
             root = self.add(page(0, 0, 0, 0, kids))
         head = b"tree" + struct.pack(">IIIIB", 1, root, block_size, len(pairs), flag)
         head += struct.pack(">I", keysize) + b"\0\0\0\0"
+        return self.add(head)
+
+    def add_int_tree(self, items, block_size=1024, flag=1):
+        """a tree whose keys are 32-bit integers stored in the key slot itself (BITMAPKEYS: identifier -> info), items: [(int, value bytes)]"""
+        items = sorted(items)
+        pairs = [(self.add(v), k) for k, v in items]
+        per = (block_size - 12) // 8 - 4
+        chunks = [pairs[i:i + per] for i in range(0, len(pairs), per)] or [[]]
+        ids = [self.add(b"") for _ in chunks]
+        for n, (pid, chunk) in enumerate(zip(ids, chunks)):
+            body = struct.pack(">HHII", 1, len(chunk), ids[n + 1] if n + 1 < len(ids) else 0, ids[n - 1] if n else 0)
+            self.blocks[pid] = (body + b"".join(struct.pack(">II", v, k) for v, k in chunk)).ljust(block_size, b"\0")
+        if len(ids) == 1:
+            root = ids[0]
+        else:
+            body = struct.pack(">HHII", 0, len(ids), 0, 0) + b"".join(struct.pack(">II", pid, chunk[-1][1]) for pid, chunk in zip(ids, chunks))
+            root = self.add(body.ljust(block_size, b"\0"))
+        head = b"tree" + struct.pack(">IIIIB", 1, root, block_size, len(pairs), flag) + b"\0" * 8
         return self.add(head)
 
     def build(self):

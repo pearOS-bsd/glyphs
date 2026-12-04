@@ -8,8 +8,9 @@ from .bom import BomWriter
 
 KEYFORMAT = [7, 13, 1, 2, 4, 17, 8, 9, 10, 14, 12, 19, 18, 25, 26, 27]    # attribute ids, in key order
 ELEMENT_SYMBOL, PART_FACET, PART_VECTOR, SET_COREGLYPHS = 85, 181, 59, 5
-import os
-FACET_PART = int(os.environ.get('GLYPHS_FACET_PART', PART_FACET))      # experiment switch
+FACET_PART = PART_FACET
+# BITMAPKEYS: identifier -> 80 bytes of lookup info, the value the system's CoreGlyphs.car has for 7154 of its 8303 symbols
+BITMAP_INFO = bytes.fromhex("01000000000000004400000010000000ffffffff01000000ffffffffffffffff01000000ffffffff010000000700000001000000010000000600000001000000ffffffff20000000120200000e000000")
 LAYOUT_VECTOR = 1017
 TAIL_BIG = bytes.fromhex("03000000000000000b000000010000000d0000000200000011000000")   # 1018 tail of size 2/3
 
@@ -82,5 +83,5 @@ def build_catalog(symbols):
     b.set_var("LOCALIZATIONKEYS", b.add_tree([]))
     b.set_var("KEYFORMAT", b.add(b"tmfk" + struct.pack("<II", 0, len(KEYFORMAT)) + struct.pack("<%dI" % len(KEYFORMAT), *KEYFORMAT)))
     b.set_var("EXTENDED_METADATA", b.add(b"META" + EXTENDED_METADATA.ljust(1024, b"\0")))
-    b.set_var("BITMAPKEYS", b.add_tree([], keysize=0, flag=1, block_size=1024))
+    b.set_var("BITMAPKEYS", b.add_int_tree([(i, BITMAP_INFO) for i in sorted(taken)]))
     return b.build()
