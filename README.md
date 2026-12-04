@@ -1,4 +1,7 @@
-# glyphs
+# glyphs: the pearOS artwork
+
+This repository is the artwork repository of pearOS (the name `glyphs` stays): the symbol glyphs (`CoreGlyphs.car`, below) and the pictures of the system
+(folders, documents, applications, the trash, the network ... as `.icns`, section "Pictures").  All of it is ours or from GPL-3.0 Mayonnaise, none of it Apple's.
 
 The symbol glyphs of pearOS: a vector icon catalog (`CoreGlyphs.car`) under the names of the system symbols
 (`chevron.right`, `square.grid.2x2`, `wifi`, ...), drawn from the vector shapes of
@@ -50,3 +53,13 @@ licence note is installed as `/usr/share/doc/pearos/GLYPHS-LICENSE.txt`.
 
 Write a function with the pen primitives (`line`, `poly`, `circle`, `arc`, `dot`, `rrect`, `fillpoly` ... on a 20x20 grid, see
 `glyphs/shapes_own.py`), register it under the SF symbol name in `glyphs/symbols.py`, add the name to `names.py` if the apps use it.
+
+## Pictures (`artwork/`, `gen_icons.py`)
+
+`python3 gen_icons.py -o icons` writes the `.icns` files the system reads for file and folder pictures, under the **file names that CoreTypes.bundle uses**
+(`GenericFolderIcon.icns`, `GenericDocumentIcon.icns`, `GenericApplicationIcon.icns`, `TrashIcon.icns`, `FullTrashIcon.icns`, `DownloadsFolder.icns`, `DesktopFolderIcon.icns` ...:
+the table is `artwork/catalog.py`).  IconServices, LaunchServices' type records and the Dock look these names up, so a file of the same name is a drop-in replacement.
+Each file holds PNG renditions at 16 ... 1024 px (the public `icns` container, `artwork/icns.py`).  The drawings are ours (pycairo, `artwork/icons.py`); the small symbols on the
+special folders are the glyphs of this repository.  Only the *placement* of the ink inside the square was measured from the system's pictures, so that the page / folder sits where
+the composition code of IconServices expects it.  The image installs them over the same names of the Mac's CoreTypes bundle at boot (`iso/overlay/etc-rc.d-wsbsd_macdeps`).
+The pictures that are still the Mac's (device pictures of Macs, iPhones and displays, the Sidebar template images, the type backgrounds of CoreTypes' `Assets.car`) come from the user's Mac, never from a repository.

@@ -7,3 +7,5 @@ the icon geometry of src/widgets/icons.cpp, translated to Python in glyphs/shape
 
 This repository is the only place in pearOS where this GPL material lives.  The pearOS images carry only the generated data file
 (CoreGlyphs.car).  No Apple artwork is used; symbol names are used as API keys only.
+
+The pictures (artwork/, gen_icons.py) are our own drawings, GPL-3.0-only like the rest of this repository; no Apple artwork is used or traced.

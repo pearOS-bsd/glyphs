@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The table: which icns file name of CoreTypes.bundle (the names are what IconServices / LaunchServices / the Dock ask for) is drawn how.
+from . import icons as I
+
+ICONS = {
+    "GenericFolderIcon": lambda s: I.folder(s),
+    "OpenFolderIcon": lambda s: I.folder(s, open_=True),
+    "GenericDocumentIcon": lambda s: I.document(s),
+    "GenericApplicationIcon": lambda s: I.application(s),
+    "TrashIcon": lambda s: I.trash(s),
+    "FullTrashIcon": lambda s: I.trash(s, full=True),
+    "UnknownFSObjectIcon": lambda s: I.unknown(s),
+    "GenericQuestionMarkIcon": lambda s: I.question(s),
+    "GenericNetworkIcon": lambda s: I.network(s),
+    "GenericURLIcon": lambda s: I.url_icon(s),
+    "InternetLocation": lambda s: I.url_icon(s),
+    "AliasBadgeIcon": lambda s: I.alias_badge(s),
+    "DesktopFolderIcon": lambda s: I.folder(s, "desktopcomputer"),
+    "DocumentsFolderIcon": lambda s: I.folder(s, "doc"),
+    "DownloadsFolder": lambda s: I.folder(s, "arrow.down.circle"),
+    "HomeFolderIcon": lambda s: I.folder(s, "house"),
+    "LibraryFolderIcon": lambda s: I.folder(s, "books.vertical"),
+    "MovieFolderIcon": lambda s: I.folder(s, "film"),
+    "MusicFolderIcon": lambda s: I.folder(s, "music.note"),
+    "PicturesFolderIcon": lambda s: I.folder(s, "photo"),
+    "PublicFolderIcon": lambda s: I.folder(s, "person"),
+    "ApplicationsFolderIcon": lambda s: I.folder(s, "appstore"),
+    "ServerApplicationsFolderIcon": lambda s: I.folder(s, "appstore"),
+    "SitesFolderIcon": lambda s: I.folder(s, "globe"),
+    "UsersFolderIcon": lambda s: I.folder(s, "person"),
+    "GroupFolder": lambda s: I.folder(s, "person"),
+    "SystemFolderIcon": lambda s: I.folder(s, "gearshape"),
+    "DeveloperFolderIcon": lambda s: I.folder(s, "wrench.and.screwdriver"),
+    "SmartFolderIcon": lambda s: I.folder(s, "gearshape"),
+    "BurnableFolderIcon": lambda s: I.folder(s, "circle"),
+    "GenericFontIcon": lambda s: I.document(s, "textformat" if False else "pencil"),
+    "GenericWindowIcon": lambda s: I.document(s, "macwindow.on.rectangle"),
+}

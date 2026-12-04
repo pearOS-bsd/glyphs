@@ -15,5 +15,6 @@ jobs:
           test "$(/tmp/CoreUI/cardump CoreGlyphs.car | wc -l)" -gt 500
           /tmp/CoreUI/cardump CoreGlyphs.car chevron.right.svg | head -c 80
       - run: python3 tools/preview.py CoreGlyphs.car sheet.png 4
+      - run: python3 gen_icons.py -o icons && test "$(ls icons/*.icns | wc -l)" -gt 20
       - uses: actions/upload-artifact@v4
-        with: {name: glyphs, path: "CoreGlyphs.car\nsheet.png"}
+        with: {name: glyphs, path: "CoreGlyphs.car\nsheet.png\nicons"}
