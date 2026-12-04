@@ -1,0 +1,9 @@
+pearOS glyphs
+Copyright (C) the pearOS glyphs authors.  Licensed under the GNU General Public License, version 3 only (see LICENSE).
+
+Parts derived from Mayonnaise (https://github.com/egely1337/mayonnaise, commit 9eccbfe2f4411ea8766305ef76eaa23afdd112be),
+Copyright (C) the Mayonnaise authors, licensed under the GNU General Public License, version 3 (upstream/mayonnaise/LICENSE.txt):
+the icon geometry of src/widgets/icons.cpp, translated to Python in glyphs/shapes_mayo.py.
+
+This repository is the only place in pearOS where this GPL material lives.  The pearOS images carry only the generated data file
+(CoreGlyphs.car).  No Apple artwork is used; symbol names are used as API keys only.

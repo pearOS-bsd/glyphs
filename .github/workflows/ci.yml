@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-cairo clang make
+      - run: python3 -m unittest discover tests
+      - run: python3 gen.py -o CoreGlyphs.car
+      - name: the reader of pearOS CoreUI lists the catalog (round trip with the independent reader)
+        run: |
+          git clone --depth 1 https://github.com/pearOS-bsd/CoreUI.git /tmp/CoreUI
+          make -C /tmp/CoreUI cardump
+          test "$(/tmp/CoreUI/cardump CoreGlyphs.car | wc -l)" -gt 500
+          /tmp/CoreUI/cardump CoreGlyphs.car chevron.right.svg | head -c 80
+      - run: python3 tools/preview.py CoreGlyphs.car sheet.png 4
+      - uses: actions/upload-artifact@v4
+        with: {name: glyphs, path: "CoreGlyphs.car\nsheet.png"}
