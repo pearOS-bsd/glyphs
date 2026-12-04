@@ -16,25 +16,35 @@ class BomWriter:
     def set_var(self, name, index):
         self.vars.append((name, index))
 
-    def add_tree(self, entries, keysize=0xFFFFFFFF, flag=0, block_size=4096, per_leaf=400):
+    def add_tree(self, entries, keysize=0xFFFFFFFF, flag=0, block_size=4096, per_leaf=None):
         """entries: [(key bytes, value bytes)]; sorted here by key bytes (the order CoreUI's catalogs keep).
-        Returns the block index of the tree header."""
+        Trees with fixed-size keys (keysize != 0xFFFFFFFF) also keep the keys INLINE in every page, after the table of
+        (value block, key block) pairs: CoreUI's page search reads them there.  Returns the block index of the tree header."""
         entries = sorted(entries, key=lambda e: e[0])
+        fixed = keysize not in (0xFFFFFFFF, 0)
+        if per_leaf is None:
+            per_leaf = 250 if fixed else max(1, (block_size - 12) // 8 - 10)
+        keys = [k for k, _ in entries]
         pairs = [(self.add(v), self.add(k)) for k, v in entries]       # (value block, key block)
-        chunks = [pairs[i:i + per_leaf] for i in range(0, len(pairs), per_leaf)] or [[]]
+        chunks = [list(range(i, min(i + per_leaf, len(pairs)))) for i in range(0, len(pairs), per_leaf)] or [[]]
+
+        def page(isleaf, idx, fwd, back, kids):          # kids: [(first u32, second u32, key bytes)]
+            body = struct.pack(">HHII", isleaf, len(kids), fwd, back) + b"".join(struct.pack(">II", a, b_) for a, b_, _ in kids)
+            if fixed:
+                body += b"".join(kb for _, _, kb in kids)
+            # the allocation of a page is block_size bytes, plus the inline keys of a fixed-key tree (what CoreUI's catalogs have)
+            return body.ljust(block_size + (len(kids) * keysize if fixed else 0), b"\0")
+
         leaf_ids = [self.add(b"") for _ in chunks]                     # reserve ids, fill below
-        for n, (ids, chunk) in enumerate(zip(leaf_ids, chunks)):
+        for n, (lid, chunk) in enumerate(zip(leaf_ids, chunks)):
             fwd = leaf_ids[n + 1] if n + 1 < len(leaf_ids) else 0
             back = leaf_ids[n - 1] if n else 0
-            body = struct.pack(">HHII", 1, len(chunk), fwd, back)
-            body += b"".join(struct.pack(">II", v, k) for v, k in chunk)
-            self.blocks[ids] = body
+            self.blocks[lid] = page(1, lid, fwd, back, [(pairs[i][0], pairs[i][1], keys[i]) for i in chunk])
         if len(leaf_ids) == 1:
             root = leaf_ids[0]
         else:
-            ents = [(lid, chunk[-1][1]) for lid, chunk in zip(leaf_ids, chunks)]
-            body = struct.pack(">HHII", 0, len(ents), 0, 0) + b"".join(struct.pack(">II", c, k) for c, k in ents)
-            root = self.add(body)
+            kids = [(lid, pairs[chunk[-1]][1], keys[chunk[-1]]) for lid, chunk in zip(leaf_ids, chunks)]
+            root = self.add(page(0, 0, 0, 0, kids))
         head = b"tree" + struct.pack(">IIIIB", 1, root, block_size, len(pairs), flag)
         head += struct.pack(">I", keysize) + b"\0\0\0\0"
         return self.add(head)

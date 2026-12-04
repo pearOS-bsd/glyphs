@@ -22,7 +22,8 @@ def load(path):
             continue
         tl = struct.unpack("<I", val[168:172])[0]
         pl = val[184 + tl:]
-        svg = pl[12:12 + struct.unpack("<I", pl[8:12])[0]].decode()
+        stream = pl[12:12 + struct.unpack("<I", pl[8:12])[0]]
+        svg = (stream[8:-4] if stream[:4] == b"bvx-" else stream).decode()
         out[(names[d[17]], d[26], d[27])] = svg
     return out
 

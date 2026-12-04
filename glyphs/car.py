@@ -8,6 +8,8 @@ from .bom import BomWriter
 
 KEYFORMAT = [7, 13, 1, 2, 4, 17, 8, 9, 10, 14, 12, 19, 18, 25, 26, 27]    # attribute ids, in key order
 ELEMENT_SYMBOL, PART_FACET, PART_VECTOR, SET_COREGLYPHS = 85, 181, 59, 5
+import os
+FACET_PART = int(os.environ.get('GLYPHS_FACET_PART', PART_FACET))      # experiment switch
 LAYOUT_VECTOR = 1017
 TAIL_BIG = bytes.fromhex("03000000000000000b000000010000000d0000000200000011000000")   # 1018 tail of size 2/3
 
@@ -49,7 +51,15 @@ def metrics_tlv(f0, f1, f2, f3, f4, f5, f6, big):
 
 
 def rawd(data):
-    return b"DWAR" + struct.pack("<II", 0, len(data)) + data       # version 0: stored, not compressed
+    """RAWD block, version 1: an LZFSE stream.  The stream is one uncompressed block ("bvx-") and the end marker ("bvx$"), a
+    valid LZFSE stream that every decoder reads; the symbols are small and a compressor adds nothing to the format."""
+    stream = b"bvx-" + struct.pack("<I", len(data)) + data + b"bvx$"
+    return b"DWAR" + struct.pack("<II", 1, len(stream)) + stream
+
+
+def _page(n):
+    """tree page size that holds n entries in ONE leaf (4096 and up in steps of 4096)"""
+    return max(4096, (12 + 8 * n + 4095) // 4096 * 4096)
 
 
 def build_catalog(symbols):
@@ -59,7 +69,7 @@ def build_catalog(symbols):
     facets, rends = [], []
     for name, variants in symbols:
         ident = symbol_id(name, taken)
-        facets.append((name.encode(), struct.pack("<HHH", 0, 0, 4) + struct.pack("<8H", 1, ELEMENT_SYMBOL, 2, PART_FACET, 17, ident, 25, SET_COREGLYPHS)))
+        facets.append((name.encode(), struct.pack("<HHH", 0, 0, 4) + struct.pack("<8H", 1, ELEMENT_SYMBOL, 2, FACET_PART, 17, ident, 25, SET_COREGLYPHS)))
         for v in variants:
             rec = csi(name + ".svg", metrics_tlv(*v.metrics, big=v.size > 1), rawd(v.svg))
             rends.append((rendition_key(ident, v.weight, v.size), rec))

@@ -31,7 +31,8 @@ class Catalog(unittest.TestCase):
             pl = val[184 + tl:]
             self.assertEqual(pl[:4], b"DWAR")
             self.assertEqual(struct.unpack("<I", val[180:184])[0], len(pl))
-            svg = pl[12:].decode()
+            self.assertEqual(struct.unpack('<II', pl[4:12])[0], 1)
+            svg = pl[12:].replace(b'bvx-', b'', 1)[4:-4].decode()
             self.assertTrue(svg.startswith("<?xml"))
             self.assertRegex(svg, r'viewBox="0 0 [\d.]+ [\d.]+"')
             self.assertRegex(svg, r'matrix\(0.00634765 0 0 0.00634765 ')
