@@ -40,6 +40,12 @@ Install: `CoreGlyphs.car` goes to `/System/Library/CoreServices/CoreGlyphs.bundl
 image's `GLYPHS=own` switch does).  `iso/build.sh` of pearOS fetches the generated file from this repository's release; the
 licence note is installed as `/usr/share/doc/pearos/GLYPHS-LICENSE.txt`.
 
+## Tested
+
+* `tools/symtest.m` loads a catalogue with the system's own `CoreUI` (`CUICatalog namedVectorGlyphWithName:`, and AppKit's `NSImage imageWithSystemSymbolName:`) and renders a symbol; all symbols at all five weight/size
+  combinations render (build VM, `tools/build-symtest.sh`).  `CCSymbolImage` passes `NSAppearanceNameDarkAqua`, which finds nothing even in the system's catalogue: use Aqua or nil.
+* The Cocoa Finder on the GPU VM shows these glyphs in toolbar, sidebar and menus when the catalogue is mounted over the system's (docs: `FINDER-PIXEL-DIFF.md`, section "Own glyphs").
+
 ## Adding a symbol
 
 Write a function with the pen primitives (`line`, `poly`, `circle`, `arc`, `dot`, `rrect`, `fillpoly` ... on a 20x20 grid, see
