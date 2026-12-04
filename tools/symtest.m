@@ -17,6 +17,16 @@ int main(int argc, char **argv)
 	@autoreleasepool {
 		if (argc < 3) { printf("usage: symtest CAR NAME [pointSize [glyphSize [weight]]] [-o OUT.rgba]\n"); return 2; }
 		double pt = argc > 3 ? atof(argv[3]) : 32; long gs = argc > 4 ? atol(argv[4]) : 2, wt = argc > 5 ? atol(argv[5]) : 7;
+		if (getenv("SYMTEST_NSIMAGE")) {   /* the AppKit path (what the Finder's toolbar uses): NSImage imageWithSystemSymbolName: and its size */
+			dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_NOW);
+			Class C = NSClassFromString(@"NSImage");
+			for (int i = 2; i < argc; i++) {
+				id im = ((id (*)(id, SEL, id, id))objc_msgSend)(C, sel_registerName("imageWithSystemSymbolName:accessibilityDescription:"), @(argv[i]), nil);
+				typedef struct { double w, h; } Sz; Sz z = im ? ((Sz (*)(id, SEL))objc_msgSend)(im, sel_registerName("size")) : (Sz){ 0, 0 };
+				printf("NSImage %s: %s size %.3f x %.3f\n", argv[i], im ? "found" : "NOT FOUND", z.w, z.h);
+			}
+			return 0;
+		}
 		NSString *out = nil; for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "-o")) out = @(argv[i + 1]);
 		if (getenv("SYMTEST_APPKIT")) printf("AppKit: %s\n", dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_NOW) ? "loaded" : dlerror());
 		if (getenv("SYMTEST_APPEARANCE_NIL")) ;
