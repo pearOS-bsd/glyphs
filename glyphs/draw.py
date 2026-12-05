@@ -144,8 +144,9 @@ class Pen:
         t = self.t if t is None else t
         h = t / 2
         self._add(_arc_pts(cx, cy, r + h, 0, 2 * math.pi), 1)
-        if r - h > 0.05:
-            self._add(_arc_pts(cx, cy, r - h, 0, 2 * math.pi), -1)
+        # the hole is always there (a speck when the stroke fills the circle): CoreUI interpolates between the weights and
+        # needs the same number of points in every one (it raises "Incompatible points" otherwise, and AppKit's menu tracking dies with it)
+        self._add(_arc_pts(cx, cy, max(r - h, 0.02), 0, 2 * math.pi), -1)
 
     def arc(self, cx, cy, r, start_deg, sweep_deg, t=None):
         t = self.t if t is None else t
@@ -170,9 +171,8 @@ class Pen:
         t = self.t if t is None else t
         hh = t / 2
         self._add(self._rrect(x - hh, y - hh, w + t, h + t, r + hh), 1)
-        iw, ih = w - t, h - t
-        if iw > 0.1 and ih > 0.1:
-            self._add(self._rrect(x + hh, y + hh, iw, ih, max(r - hh, 0.0)), -1)
+        iw, ih = max(w - t, 0.02), max(h - t, 0.02)       # the hole is always there, with rounded corners (same point count at every weight, see circle)
+        self._add(self._rrect(x + w / 2 - iw / 2, y + h / 2 - ih / 2, iw, ih, max(r - hh, 1e-3)), -1)
 
     # ---- result
     def bbox(self):

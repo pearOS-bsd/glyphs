@@ -42,6 +42,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(svg.count("<path"), 2)
         self.assertIn("clear-behind", svg)
 
+    def test_same_points_at_every_weight(self):
+        # CoreUI interpolates between the weights (a symbol asked for a weight that is not 1/4/9) and raises "Incompatible points when attempting to
+        # interpolate" when the weights differ in the number of points; AppKit's menu tracking dies with that exception (a menu with the "printer"
+        # symbol never opens).  Every symbol must have the same path commands in all five renditions.
+        import re
+        for n in SHAPES:
+            sig = [[re.sub(r"[-\d ]+", "", d) for d in re.findall(r'd="([^"]*)"', v.svg.decode())] for v in variants(n)]
+            for s in sig[1:]:
+                self.assertEqual(s, sig[0], n)
+
     def test_every_shape_renders(self):
         for n in SHAPES:
             v = variants(n)
