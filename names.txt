@@ -105,6 +105,7 @@
 1	info	finder-cocoa/FCBrowser.m
 1	appearance	finder-cocoa/FCBrowser.m
 1	square.grid.3x1.below.line.grid.1x2	finder-cocoa/FCBrowser.m
+1	squares.below.rectangle	finder-cocoa/FCBrowser.m
 1	ellipsis	finder-cocoa/FCBrowser.m
 1	chevron.down	finder-cocoa/FCGetInfo.m
 1	gearshape.2	finder-cocoa/FCPanels.m

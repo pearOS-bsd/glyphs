@@ -289,8 +289,16 @@ def sidebar_right(P): P.rrect(2.5, 4, 15, 12, 2.5); P.line(12, 4, 12, 16); P.lin
 
 
 def gallery(P):
-    P.rrect(2.5, 3, 15, 14, 2.2); P.line(2.5, 12, 17.5, 12)
-    P.dot(6, 14.6, 0.8); P.dot(10, 14.6, 0.8); P.dot(14, 14.6, 0.8)
+    """squares.below.rectangle: the Finder's Gallery view (a picture, a strip of three small squares below it)"""
+    P.rrect(3, 3.2, 14, 8, 1.9)
+    for x in (2.9, 8.4, 13.9): P.rrect(x, 13.4, 3.2, 3.2, 0.8, 1.0)
+
+
+def group_by(P):
+    """square.grid.3x1.below.line.grid.1x2: the Finder's Group By (a line over a row of three small squares, twice)"""
+    for y in (3.3, 10.9):
+        P.line(2.5, y, 17.5, y, 1.0)
+        for x in (2.9, 8.5, 14.1): P.rrect(x, y + 2, 3.0, 3.0, 0.7, 0.9)
 
 
 def ellipsis_circle(P): P.circle(10, 10, 8); [P.dot(x, 10, 1.1) for x in (6.4, 10, 13.6)]

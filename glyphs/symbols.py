@@ -64,7 +64,7 @@ SHAPES = {
     "quicknote": O.quicknote, "wifi.slash": O.wifi_slash, "wifi.exclamationmark": O.wifi_exclamation,
     "bluetooth.slash": O.bluetooth_slash, "rectangle.on.rectangle": O.rect_on_rect, "macwindow": O.macwindow,
     "macwindow.badge.plus": O.macwindow_plus, "book": O.book, "sidebar.right": O.sidebar_right,
-    "square.grid.3x1.below.line.grid.1x2": O.gallery, "ellipsis.circle": O.ellipsis_circle, "info.circle.fill": O.info_fill,
+    "square.grid.3x1.below.line.grid.1x2": O.group_by, "squares.below.rectangle": O.gallery, "ellipsis.circle": O.ellipsis_circle, "info.circle.fill": O.info_fill,
     "circle.fill": O.circle_fill, "square.fill": O.square_fill, "xmark.circle.fill": O.xmark_circle_fill,
     "checkmark.circle.fill": O.checkmark_circle_fill, "plus.circle.fill": O.plus_circle_fill,
     "play.circle.fill": O.play_circle_fill, "person.crop.circle.fill": O.person_circle_fill, "star.fill": O.star_fill,
