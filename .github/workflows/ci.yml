@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-cairo clang make
+      - run: sudo apt-get update && sudo apt-get install -y python3-cairo python3-numpy clang make
       - run: python3 -m unittest discover tests
       - run: python3 gen.py -o CoreGlyphs.car
       - name: the reader of pearOS CoreUI lists the catalog (round trip with the independent reader)
