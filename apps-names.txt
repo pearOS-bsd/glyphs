@@ -52,3 +52,11 @@ text.justify
 tray
 tray.fill
 xmark.circle
+pin
+bookmark
+newspaper
+headphones
+tv
+link
+cpu
+fan

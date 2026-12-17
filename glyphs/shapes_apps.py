@@ -197,3 +197,18 @@ def internaldrive_fill(P):
 
 def question_mark(P):
     P.arc(10, 7.2, 3.6, 180, 220); P.poly([(12.76, 9.5), (10, 11.3), (10, 13)]); P.dot(10, 16.4, 1)
+
+
+def pin(P): P.poly([(7, 3), (13, 3), (12, 8), (15, 11.2), (5, 11.2), (8, 8)], closed=True); P.line(10, 11.2, 10, 17.5)
+def bookmark(P): P.poly([(5, 3), (15, 3), (15, 17), (10, 13.2), (5, 17)], closed=True)
+def headphones(P): P.arc(10, 11, 6.8, 180, 180); P.fillrect(2.6, 10.6, 3.6, 6.2, 1.2); P.fillrect(13.8, 10.6, 3.6, 6.2, 1.2)
+def tv(P): P.rrect(2.5, 4.5, 15, 10, 2); P.line(7, 17.2, 13, 17.2)
+def link(P): P.rrect(1.8, 7.6, 9.4, 4.8, 2.4); P.rrect(8.8, 7.6, 9.4, 4.8, 2.4)
+def cpu(P): P.rrect(5, 5, 10, 10, 1.6); [P.line(x, 2.5, x, 5) or P.line(x, 15, x, 17.5) for x in (7.5, 10, 12.5)]; [P.line(2.5, y, 5, y) or P.line(15, y, 17.5, y) for y in (7.5, 10, 12.5)]
+
+
+def fan(P):
+    P.circle(10, 10, 1.3)
+    for i in range(3):
+        a = math.radians(90 + 120 * i)
+        P.circle(10 + 4.6 * math.cos(a), 10 - 4.6 * math.sin(a), 3.1)

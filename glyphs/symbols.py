@@ -99,6 +99,7 @@ SHAPES.update({
     "plus.forwardslash.minus": A.plus_forwardslash_minus, "delete.left": A.delete_left, "alarm.fill": A.alarm_fill,
     "arrow.counterclockwise": A.arrow_counterclockwise, "chart.pie": A.chart_pie, "internaldrive.fill": A.internaldrive_fill,
     "externaldrive.fill": A.internaldrive_fill, "questionmark": A.question_mark, "music.mic": O.mic,
+    "pin": A.pin, "bookmark": A.bookmark, "newspaper": O.news, "headphones": A.headphones, "tv": A.tv, "link": A.link, "cpu": A.cpu, "fan": A.fan,
 })
 
 for _alias, _target in {"chevron.backward": "chevron.left", "chevron.forward": "chevron.right", "arrow.backward": "arrow.left",
