@@ -59,6 +59,13 @@ class Catalog(unittest.TestCase):
             for x in v:
                 self.assertIn(b"<path", x.svg)
 
+    def test_names_the_apps_ask_for(self):
+        """a name that is not in the catalog makes imageWithSystemSymbolName: return nil, and an application that puts the result into an array
+        literal or a toolbar group raises in applicationDidFinishLaunching: AppKit swallows it and the window is never ordered in"""
+        need = [l.strip() for l in open(os.path.join(os.path.dirname(__file__), "..", "apps-names.txt")) if l.strip() and not l.startswith("#")]
+        self.assertGreater(len(need), 50)
+        self.assertEqual([n for n in need if n not in SHAPES], [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@
 # renditions of the catalog: weights 1 / 4 / 9 at glyph size 1, weight 4 at sizes 2 and 3.
 import math
 from collections import namedtuple
-from . import shapes_mayo as M, shapes_own as O
+from . import shapes_mayo as M, shapes_own as O, shapes_apps as A
 from .draw import Pen
 
 Variant = namedtuple("Variant", "weight size svg metrics")
@@ -79,6 +79,27 @@ SHAPES = {
 SHAPES.update({"bolt.fill": O.bolt_fill, "grid": M.grid, "battery.25percent": O.battery_25, "music": M.music_note, "news": O.news,
                "photos": O.photos, "siri": O.siri, "video": O.video, "rectangle.and.pencil.and.ellipsis": O.rect_pencil_ellipsis,
                "shazam.logo.fill": O.shazam_fill, "wrench.and.screwdriver.fill": O.wrench_screwdriver})
+
+# the symbols the applications of the `apps` repository ask for (shapes_apps.py): a missing name makes imageWithSystemSymbolName: return nil
+SHAPES.update({
+    "xmark.circle": A.xmark_circle, "plus.circle": A.plus_circle, "minus.circle": A.minus_circle, "play.circle": A.play_circle,
+    "pause.circle": A.pause_circle, "line.3.horizontal.decrease.circle": A.line_3_decrease_circle,
+    "largecircle.fill.circle": A.largecircle_fill_circle, "stop.fill": A.stop_fill, "arrow.up.left.circle.fill": A.arrow_up_left_circle_fill,
+    "chart.bar.fill": A.chart_bar_fill, "exclamationmark.triangle": A.exclamationmark_triangle,
+    "point.topleft.down.to.point.bottomright.curvepath": A.point_topleft_curvepath, "book.closed": A.book_closed, "book.fill": A.book_fill,
+    "doc.richtext": A.doc_richtext, "map.fill": A.map_fill, "person.2": A.person_2, "person.2.fill": A.person_2_fill,
+    "person.crop.square": A.person_crop_square, "arrow.triangle.turn.up.right.diamond": A.turn_diamond, "fork.knife": A.fork_knife,
+    "newspaper.fill": A.newspaper_fill, "n.square": A.n_square, "flag": A.flag, "flag.fill": A.flag_fill,
+    "list.bullet.rectangle": A.list_bullet_rectangle, "calendar.badge.clock": A.calendar_badge_clock, "tray": A.tray, "tray.fill": A.tray_fill,
+    "chart.line.uptrend.xyaxis": A.chart_line_uptrend, "laptopcomputer.and.iphone": A.laptop_and_phone, "gobackward.15": A.gobackward_15,
+    "goforward.15": A.goforward_15, "hammer": A.hammer, "rectangle.bottomthird.inset.filled": A.rect_bottomthird_inset_fill,
+    "return": A.return_arrow, "highlighter": A.highlighter, "text.alignleft": A.text_alignleft, "text.aligncenter": A.text_aligncenter,
+    "text.alignright": A.text_alignright, "text.justify": A.text_justify, "square.on.square": A.square_on_square,
+    "rectangle.stack": A.rect_stack, "square.and.arrow.down.on.square.fill": A.square_arrow_down_on_square_fill,
+    "plus.forwardslash.minus": A.plus_forwardslash_minus, "delete.left": A.delete_left, "alarm.fill": A.alarm_fill,
+    "arrow.counterclockwise": A.arrow_counterclockwise, "chart.pie": A.chart_pie, "internaldrive.fill": A.internaldrive_fill,
+    "externaldrive.fill": A.internaldrive_fill, "questionmark": A.question_mark, "music.mic": O.mic,
+})
 
 for _alias, _target in {"chevron.backward": "chevron.left", "chevron.forward": "chevron.right", "arrow.backward": "arrow.left",
                         "arrow.forward": "arrow.right", "square.and.arrow.up.fill": "square.and.arrow.up", "app": "square", "camera.fill": "camera", "mic.fill": "mic", "clock.fill": "clock",
