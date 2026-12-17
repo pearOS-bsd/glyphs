@@ -71,6 +71,8 @@ SHAPES = {
     "house.fill": O.house_fill, "folder.fill": O.folder_fill, "trash.fill": O.trash_fill, "lock.open": O.lock_open,
     "mappin": O.pin, "power": O.power, "bag": O.bag, "doc.text": O.doc_text, "arrow.clockwise": O.arrow_clockwise,
     "speaker.fill": M.speaker, "speaker.wave.2.fill": M.speaker, "speaker.wave.3.fill": M.speaker,
+    "square.and.pencil": O.square_and_pencil, "textformat": O.textformat, "checklist": O.checklist, "tablecells": O.tablecells,
+    "photo.on.rectangle": O.photo_on_rectangle, "sidebar.leading": M.sidebar,
     "folder.badge.gearshape": O.folder_gear, "film.fill": M.film, "doc.fill": O.doc_text, "music.note.list": M.listing,
 }
 

@@ -337,3 +337,37 @@ def siri(P): P.circle(10, 10, 8); P.line(7, 8.5, 7, 11.5); P.line(10, 6.5, 10, 1
 def video(P): P.rrect(2.5, 5, 10.5, 10, 2.2); P.poly([(13, 8.8), (17.5, 6), (17.5, 14), (13, 11.2)], closed=True)
 def rect_pencil_ellipsis(P): P.rrect(2.5, 4, 15, 12, 2.2); P.line(6, 12, 13.5, 6.5); [P.dot(6 + 4 * i, 14, 0.7) for i in range(3)]
 def shazam_fill(P): P.dot(10, 10, 8.6); P.knock(); P.arc(10, 7.6, 3.2, 20, 250); P.arc(10, 12.4, 3.2, 200, -250)
+
+
+def square_and_pencil(P):
+    """square.and.pencil: a rounded square open at the top right and a pencil across the corner (Notes' New Note)"""
+    P.poly([(10.5, 3.6), (6, 3.6), (3.6, 4.6), (3.6, 14.6), (4.6, 16.6), (6, 16.6), (14, 16.6), (16, 15.6), (16.4, 14), (16.4, 9.5)])
+    P.line(8.6, 11.4, 9.2, 8.8); P.line(9.2, 8.8, 15.4, 2.6); P.line(15.4, 2.6, 17.4, 4.6); P.line(17.4, 4.6, 11.2, 10.8); P.line(11.2, 10.8, 8.6, 11.4)
+
+
+def textformat(P):
+    """textformat: a capital A, strong, with a small a beside it (Notes' Format)"""
+    P.poly([(2.2, 15.6), (6.2, 4.4), (10.2, 15.6)])
+    P.line(3.9, 11.6, 8.5, 11.6)
+    P.circle(14.2, 12.6, 2.6); P.line(16.8, 10, 16.8, 15.6)
+
+
+def checklist(P):
+    """checklist: two rows, each a check mark or a small square and a line (Notes' Checklist)"""
+    P.poly([(2.6, 5.2), (4.2, 6.9), (7, 3.4)])
+    P.line(10, 5.2, 17.4, 5.2)
+    P.rrect(2.8, 11.2, 4, 4, 1.0)
+    P.line(10, 13.2, 17.4, 13.2)
+
+
+def tablecells(P):
+    """tablecells: a rounded rectangle cut by two vertical and two horizontal rules (Notes' Table)"""
+    P.rrect(2.5, 3.5, 15, 13, 2.2)
+    P.line(2.5, 8, 17.5, 8); P.line(2.5, 12, 17.5, 12); P.line(7.5, 3.5, 7.5, 16.5); P.line(12.5, 3.5, 12.5, 16.5)
+
+
+def photo_on_rectangle(P):
+    """photo.on.rectangle: a picture (frame, sun, hills) in front of a second rectangle (Notes' Attachments)"""
+    P.line(5.2, 2.8, 15.4, 2.8); P.line(15.4, 2.8, 17.2, 4.6); P.line(17.2, 4.6, 17.2, 11.8)
+    P.rrect(2.6, 6.4, 12.2, 10.6, 1.8)
+    P.circle(6.6, 10, 1.2); P.poly([(2.6, 15), (7.2, 11.6), (10, 13.6), (12.2, 11.2), (14.8, 14)])
