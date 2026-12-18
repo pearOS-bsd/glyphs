@@ -102,6 +102,7 @@ SHAPES.update({
     "gamecontroller.fill": A.gamecontroller_fill, "person.2.circle": A.person_2_circle, "star.square.on.square": A.star_square_on_square,
     "view.3d": A.view_3d, "arrowshape.turn.up.left": A.arrowshape_turn_up_left, "arrowshape.turn.up.left.2": A.arrowshape_turn_up_left_2,
     "arrowshape.turn.up.right": A.arrowshape_turn_up_right, "xmark.bin": A.xmark_bin, "square.stack.3d.up.fill": A.square_stack_3d_up_fill,
+    "map": A.map_outline, "archivebox": A.archivebox, "paperplane": A.paperplane,
     "pin": A.pin, "bookmark": A.bookmark, "newspaper": O.news, "headphones": A.headphones, "tv": A.tv, "link": A.link, "cpu": A.cpu, "fan": A.fan,
 })
 

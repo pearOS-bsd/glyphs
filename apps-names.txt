@@ -70,3 +70,6 @@ arrowshape.turn.up.right
 xmark.bin
 square.stack.3d.up.fill
 gearshape.fill
+map
+archivebox
+paperplane
