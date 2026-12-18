@@ -99,12 +99,15 @@ SHAPES.update({
     "plus.forwardslash.minus": A.plus_forwardslash_minus, "delete.left": A.delete_left, "alarm.fill": A.alarm_fill,
     "arrow.counterclockwise": A.arrow_counterclockwise, "chart.pie": A.chart_pie, "internaldrive.fill": A.internaldrive_fill,
     "externaldrive.fill": A.internaldrive_fill, "questionmark": A.question_mark, "music.mic": O.mic,
+    "gamecontroller.fill": A.gamecontroller_fill, "person.2.circle": A.person_2_circle, "star.square.on.square": A.star_square_on_square,
+    "view.3d": A.view_3d, "arrowshape.turn.up.left": A.arrowshape_turn_up_left, "arrowshape.turn.up.left.2": A.arrowshape_turn_up_left_2,
+    "arrowshape.turn.up.right": A.arrowshape_turn_up_right, "xmark.bin": A.xmark_bin, "square.stack.3d.up.fill": A.square_stack_3d_up_fill,
     "pin": A.pin, "bookmark": A.bookmark, "newspaper": O.news, "headphones": A.headphones, "tv": A.tv, "link": A.link, "cpu": A.cpu, "fan": A.fan,
 })
 
 for _alias, _target in {"chevron.backward": "chevron.left", "chevron.forward": "chevron.right", "arrow.backward": "arrow.left",
                         "arrow.forward": "arrow.right", "square.and.arrow.up.fill": "square.and.arrow.up", "app": "square", "camera.fill": "camera", "mic.fill": "mic", "clock.fill": "clock",
-                        "magnifyingglass.circle": "magnifyingglass", "gear": "gearshape"}.items():
+                        "magnifyingglass.circle": "magnifyingglass", "gear": "gearshape", "gearshape.fill": "gearshape"}.items():
     SHAPES.setdefault(_alias, SHAPES[_target])
 
 

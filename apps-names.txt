@@ -60,3 +60,13 @@ tv
 link
 cpu
 fan
+gamecontroller.fill
+person.2.circle
+star.square.on.square
+view.3d
+arrowshape.turn.up.left
+arrowshape.turn.up.left.2
+arrowshape.turn.up.right
+xmark.bin
+square.stack.3d.up.fill
+gearshape.fill

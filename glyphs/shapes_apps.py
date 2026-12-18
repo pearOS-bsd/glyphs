@@ -212,3 +212,53 @@ def fan(P):
     for i in range(3):
         a = math.radians(90 + 120 * i)
         P.circle(10 + 4.6 * math.cos(a), 10 - 4.6 * math.sin(a), 3.1)
+
+
+# the names Pames, FindIt, Mail and Shortcuts ask for (plain geometry on the same grid)
+def gamecontroller_fill(P):
+    P.fillpoly([(3.2, 5.6), (16.8, 5.6), (18.6, 12.4), (17.2, 15.4), (13.8, 13.8), (6.2, 13.8), (2.8, 15.4), (1.4, 12.4)], round_r=2.2)
+    P.knock(); P.line(5.4, 9.6, 9, 9.6); P.line(7.2, 7.8, 7.2, 11.4); P.dot(12.6, 8.6, 0.9); P.dot(14.6, 10.6, 0.9)
+
+
+def person_2_circle(P):
+    P.circle(10, 10, 8.2); P.circle(7.8, 7.8, 1.7); P.circle(12.4, 7.8, 1.7)
+    P.arc(7.8, 14.6, 3.3, 180, 180); P.arc(12.4, 14.6, 3.3, 180, 180)
+
+
+def star_square_on_square(P):
+    P.rrect(2.5, 2.5, 10.4, 10.4, 2)
+    P.fillrect(7.1, 7.1, 10.4, 10.4, 2); P.knock()
+    pts = []
+    for i in range(10):
+        a = math.radians(90 + 36 * i); r = 3.4 if i % 2 == 0 else 1.5
+        pts.append((12.3 + r * math.cos(a), 12.6 - r * math.sin(a)))
+    P.poly(pts, closed=True)
+
+
+def view_3d(P):
+    P.poly([(10, 2.4), (16.8, 6.2), (16.8, 13.8), (10, 17.6), (3.2, 13.8), (3.2, 6.2)], closed=True)
+    P.line(3.2, 6.2, 10, 10); P.line(16.8, 6.2, 10, 10); P.line(10, 10, 10, 17.6)
+
+
+def _turn_left(P, dx):
+    P.poly([(2.6 + dx, 9), (8.2 + dx, 3.6), (8.2 + dx, 6.8), (12.4 + dx, 6.8), (16.4 + dx, 10.6), (16.4 + dx, 16.4), (14.6 + dx, 16.4), (14.6 + dx, 11.8),
+            (11.6 + dx, 8.8), (8.2 + dx, 8.8), (8.2 + dx, 14.4)], closed=True)
+
+
+def arrowshape_turn_up_left(P): _turn_left(P, 0)
+def arrowshape_turn_up_left_2(P): _turn_left(P, -0.8); _turn_left(P, 1.8)
+
+
+def arrowshape_turn_up_right(P):
+    P.poly([(17.4, 9), (11.8, 3.6), (11.8, 6.8), (7.6, 6.8), (3.6, 10.6), (3.6, 16.4), (5.4, 16.4), (5.4, 11.8), (8.4, 8.8), (11.8, 8.8), (11.8, 14.4)], closed=True)
+
+
+def xmark_bin(P):
+    P.line(2.8, 4.4, 17.2, 4.4); P.line(8, 2.6, 12, 2.6)
+    P.poly([(4.4, 4.4), (5.4, 17), (14.6, 17), (15.6, 4.4)], closed=False)
+    P.line(8, 8.4, 12, 13); P.line(12, 8.4, 8, 13)
+
+
+def square_stack_3d_up_fill(P):
+    P.fillpoly([(10, 2.5), (17.5, 6.2), (10, 9.9), (2.5, 6.2)], round_r=0.8)
+    P.poly([(2.5, 9.4), (10, 13.1), (17.5, 9.4)]); P.poly([(2.5, 12.6), (10, 16.3), (17.5, 12.6)])
