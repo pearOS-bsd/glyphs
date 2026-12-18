@@ -3,7 +3,7 @@
 # renditions of the catalog: weights 1 / 4 / 9 at glyph size 1, weight 4 at sizes 2 and 3.
 import math
 from collections import namedtuple
-from . import shapes_mayo as M, shapes_own as O, shapes_apps as A
+from . import shapes_mayo as M, shapes_own as O, shapes_apps as A, shapes_apps2 as B
 from .draw import Pen
 
 Variant = namedtuple("Variant", "weight size svg metrics")
@@ -105,6 +105,28 @@ SHAPES.update({
     "map": A.map_outline, "archivebox": A.archivebox, "paperplane": A.paperplane,
     "pin": A.pin, "bookmark": A.bookmark, "newspaper": O.news, "headphones": A.headphones, "tv": A.tv, "link": A.link, "cpu": A.cpu, "fan": A.fan,
 })
+
+# the symbols of the applications written after the first pass (shapes_apps2.py, apps pass of 2026-12-18)
+SHAPES.update({
+    "arrow.down.app": B.arrow_down_app, "arrow.down.circle.fill": B.arrow_down_circle_fill,
+    "arrow.up.left.and.arrow.down.right.circle": B.arrow_expand_circle, "bell.fill": B.bell_fill, "character.bubble": B.character_bubble,
+    "checkmark.shield": B.checkmark_shield, "shield.lefthalf.filled": B.shield_lefthalf_filled, "cross.case": B.cross_case,
+    "display.2": B.display_2, "doc.text.magnifyingglass": B.doc_text_magnifyingglass,
+    "exclamationmark.bubble.fill": B.exclamationmark_bubble_fill, "exclamationmark.triangle.fill": B.exclamationmark_triangle_fill,
+    "forward.end.fill": B.forward_end_fill, "hand.raised.fill": B.hand_raised_fill, "icloud.slash": B.icloud_slash,
+    "info.circle.and.sparkles": B.info_circle_and_sparkles, "iphone.landscape": B.iphone_landscape, "lock.doc": B.lock_doc,
+    "lock.open.fill": B.lock_open_fill, "message.fill": B.message_fill, "paintbrush.pointed": B.paintbrush_pointed,
+    "pencil.tip.crop.circle": B.pencil_tip_crop_circle, "person.badge.plus": B.person_badge_plus, "person.circle": B.person_circle,
+    "person.crop.circle.badge.plus": B.person_crop_circle_badge_plus, "person.fill": B.person_fill, "play.square": B.play_square,
+    "plus.square": B.plus_square, "rectangle.dashed": B.rectangle_dashed, "rectangle.dashed.badge.record": B.rectangle_dashed_badge_record,
+    "rectangle.on.rectangle.angled": B.rectangle_on_rectangle_angled, "rectangle.split.1x2": B.rectangle_split_1x2, "safari": B.safari,
+    "slider.horizontal.3": B.slider_horizontal_3, "speaker.wave": B.speaker_wave, "speaker.wave.2": B.speaker_wave_2,
+    "square.on.square.squareshape.controlhandles": B.square_controlhandles, "video.fill": B.video_fill, "video.slash": B.video_slash,
+    "wand.and.stars": B.wand_and_stars, "waveform.path.ecg": B.waveform_path_ecg,
+})
+
+for _alias, _target in {"printer.fill": "printer", "printer.dotmatrix": "printer", "rotate.left": "arrow.counterclockwise"}.items():
+    SHAPES.setdefault(_alias, SHAPES[_target])
 
 for _alias, _target in {"chevron.backward": "chevron.left", "chevron.forward": "chevron.right", "arrow.backward": "arrow.left",
                         "arrow.forward": "arrow.right", "square.and.arrow.up.fill": "square.and.arrow.up", "app": "square", "camera.fill": "camera", "mic.fill": "mic", "clock.fill": "clock",
