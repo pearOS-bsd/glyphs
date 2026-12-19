@@ -125,6 +125,13 @@ SHAPES.update({
     "wand.and.stars": B.wand_and_stars, "waveform.path.ecg": B.waveform_path_ecg,
 })
 
+# 2026-12-19: names logged by the applications of the image (shapes_apps2.py)
+SHAPES.update({
+    "atom": B.atom, "briefcase": B.briefcase, "building.columns": B.building_columns, "figure.walk": B.figure_walk, "hare": B.hare, "leaf": B.leaf,
+    "theatermasks": B.theatermasks, "tortoise": B.tortoise, "inset.filled.bottomthird.rectangle": B.inset_filled_bottomthird_rectangle,
+    "menubar.dock.rectangle.badge.record": B.menubar_dock_rectangle_badge_record,
+})
+
 for _alias, _target in {"printer.fill": "printer", "printer.dotmatrix": "printer", "rotate.left": "arrow.counterclockwise"}.items():
     SHAPES.setdefault(_alias, SHAPES[_target])
 

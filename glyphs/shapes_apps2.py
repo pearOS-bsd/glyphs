@@ -173,3 +173,54 @@ def wand_and_stars(P):
 
 
 def waveform_path_ecg(P): P.poly([(1.6, 10.4), (5.4, 10.4), (7.4, 5), (10.4, 15.4), (12.6, 7.4), (14.2, 10.4), (18.4, 10.4)])
+
+
+# --- 2026-12-19, first run of the applications from the image: names that the programs asked for and the catalogue lacked (pearSymbol: log lines) ---
+def atom(P):
+    P.dot(10, 10, 1.4)
+    for a in (0, 60, 120):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        pts = [(10 + 8 * math.cos(t) * c - 3.4 * math.sin(t) * s, 10 + 8 * math.cos(t) * s + 3.4 * math.sin(t) * c) for t in [i * math.pi / 12 for i in range(25)]]
+        P.poly(pts, closed=True)
+
+
+def briefcase(P):
+    P.rrect(2.4, 6, 15.2, 10.4, 2.2); P.poly([(7.2, 6), (7.2, 3.8), (12.8, 3.8), (12.8, 6)]); P.line(2.6, 10.6, 17.4, 10.6)
+
+
+def building_columns(P):
+    P.poly([(2.4, 7), (10, 2.8), (17.6, 7)], closed=True); P.line(2.4, 16.8, 17.6, 16.8)
+    for x in (4.8, 8.2, 11.8, 15.2): P.line(x, 8.8, x, 14.4)
+    P.line(3.4, 14.8, 16.6, 14.8)
+
+
+def figure_walk(P):
+    P.dot(11.2, 3.6, 1.6); P.poly([(11, 6.4), (9.2, 11), (6.4, 12.6)]); P.poly([(9.2, 11), (11.4, 13.6), (11.4, 17.4)])
+    P.poly([(11, 6.4), (13.8, 9.2), (15.6, 8.6)]); P.line(11, 6.4, 8, 8.4)
+
+
+def hare(P):
+    P.poly([(3, 15.4), (3, 12), (6.4, 9.6), (12, 9.6), (15.6, 12.4), (16.8, 15.4), (3, 15.4)], closed=True)
+    P.poly([(11.2, 9.6), (12.4, 3.2), (13.8, 3.4), (14, 10.2)]); P.dot(15, 12.4, 0.8)
+
+
+def leaf(P):
+    P.poly([(3.2, 16.8), (4, 9), (9.2, 4.4), (16.8, 3.2), (16, 10.6), (11, 15.8), (3.2, 16.8)], closed=True); P.line(3.4, 16.6, 11.6, 8.4)
+
+
+def theatermasks(P):
+    P.poly([(2.8, 4.4), (11.6, 4.4), (11.6, 9.6), (7.2, 15.6), (2.8, 9.6)], closed=True); P.line(4.8, 8, 6, 8); P.line(8.2, 8, 9.4, 8); P.arc(7.2, 10.8, 2, 20, 140)
+    P.poly([(13.2, 7), (17.6, 7), (17.6, 12.4), (15.4, 16.4), (13.2, 12.4)], closed=True)
+
+
+def tortoise(P):
+    P.arc(9, 12.6, 6.6, 180, 180); P.line(2.4, 12.6, 15.6, 12.6)
+    P.poly([(15.6, 12.6), (17.6, 10.6), (17.6, 12.6)]); P.line(5, 12.6, 5, 15.4); P.line(12.6, 12.6, 12.6, 15.4)
+
+
+def inset_filled_bottomthird_rectangle(P):
+    P.rrect(2.4, 3, 15.2, 14, 2.4); P.fillpoly([(3.4, 12), (16.6, 12), (16.6, 15), (14.4, 16.2), (5.6, 16.2), (3.4, 15)], round_r=0.4)
+
+
+def menubar_dock_rectangle_badge_record(P):
+    P.rrect(2.4, 3, 15.2, 14, 2.4); P.line(2.6, 6, 17.4, 6); P.line(5.6, 14.4, 14.4, 14.4); P.dot(13.4, 9.8, 2.2)

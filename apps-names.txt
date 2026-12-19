@@ -117,3 +117,13 @@ video.fill
 video.slash
 wand.and.stars
 waveform.path.ecg
+atom
+briefcase
+building.columns
+figure.walk
+hare
+leaf
+theatermasks
+tortoise
+inset.filled.bottomthird.rectangle
+menubar.dock.rectangle.badge.record
