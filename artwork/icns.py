@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Writer of .icns files (the icon container of macOS: 'icns', big-endian total length, then (type, length, data) elements).
-# The element types and sizes are the public format: icp4/icp5/icp6 16/32/64 px, ic07 128, ic08 256, ic09 512, ic10 1024 and the
-# @2x names ic11 (32), ic12 (64), ic13 (256), ic14 (512); every element here holds a PNG.
+# The element types and sizes are the public format: ic07 128, ic08 256, ic09 512, ic10 1024 and the @2x names ic11 (32), ic12 (64),
+# ic13 (256), ic14 (512); every element here holds a PNG.  No icp4/icp5/icp6 (16/32/64 px PNG): IconServices drew them as coloured
+# noise at small sizes on pearOS (window title icons, Spotlight); ImageIO scales the larger ones instead.
 import struct
 
 # type -> pixel size
-ELEMENTS = [("icp4", 16), ("icp5", 32), ("icp6", 64), ("ic11", 32), ("ic12", 64), ("ic07", 128), ("ic13", 256),
+ELEMENTS = [("ic11", 32), ("ic12", 64), ("ic07", 128), ("ic13", 256),
             ("ic08", 256), ("ic14", 512), ("ic09", 512), ("ic10", 1024)]
 SIZES = sorted({s for _, s in ELEMENTS})
 

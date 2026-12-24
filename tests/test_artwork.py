@@ -18,9 +18,9 @@ class Artwork(unittest.TestCase):
     def test_icns_round_trip(self):
         pngs = {s: ICONS["GenericFolderIcon"](s).png() for s in (16, 32, 128)}
         parts = read_icns(write_icns(None, pngs))
-        self.assertEqual(set(parts), {"icp4", "icp5", "ic11", "ic07"})
+        self.assertEqual(set(parts), {"ic11", "ic07"})
         self.assertEqual(png_size(parts["ic07"]), (128, 128))
-        self.assertEqual(png_size(parts["icp4"]), (16, 16))
+        self.assertEqual(png_size(parts["ic11"]), (32, 32))
 
     def test_drawn_ink(self):
         # every icon draws something inside the square, and the page of a document keeps clear of the edges
