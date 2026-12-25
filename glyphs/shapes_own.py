@@ -371,3 +371,26 @@ def photo_on_rectangle(P):
     P.line(5.2, 2.8, 15.4, 2.8); P.line(15.4, 2.8, 17.2, 4.6); P.line(17.2, 4.6, 17.2, 11.8)
     P.rrect(2.6, 6.4, 12.2, 10.6, 1.8)
     P.circle(6.6, 10, 1.2); P.poly([(2.6, 15), (7.2, 11.6), (10, 13.6), (12.2, 11.2), (14.8, 14)])
+
+
+# names System Settings asks for (apps/settings-cocoa): without them its sidebar and rows drew empty coloured squares
+def radiowaves_right(P): P.dot(6, 10, 1.8); P.arc(6, 10, 5.5, -50, 100); P.arc(6, 10, 9.5, -50, 100)
+def dock_rect(P): P.rrect(2.5, 3.5, 15, 13, 2); P.fillrect(5.5, 12, 9, 2.6, 0.8)
+def menubar_rect(P): P.rrect(2.5, 3.5, 15, 13, 2); P.line(2.5, 7, 17.5, 7)
+def key_fill(P): P.circle(6.8, 10, 3.2, t=P.t * 1.6); P.line(10, 10, 17, 10); P.line(14, 10, 14, 13.2); P.line(17, 10, 17, 13.2)
+def keyboard_fill(P):
+    P.fillrect(2, 5, 16, 10, 2); P.knock()
+    for i in range(5):
+        P.dot(5 + i * 2.5, 8.3, 0.7)
+    P.line(6.5, 12, 13.5, 12, t=1.2)
+def mouse_fill(P): P.fillrect(5.5, 2.5, 9, 15, 4.5); P.knock(); P.line(10, 2.5, 10, 7.5, t=1.1)
+def touchid(P):
+    for r, a, s in ((2, 150, 240), (4.8, 140, 280), (7.8, 160, 220)):
+        P.arc(10, 11, r, a, s)
+def wallet_pass_fill(P): P.fillrect(3, 4, 14, 12, 2); P.knock(); P.line(3, 8, 17, 8, t=1.2); P.line(3, 11, 17, 11, t=1.2)
+def at_sign(P): P.circle(10, 10, 3); P.line(13, 7.5, 13, 11.5); P.arc(15, 11.5, 2, 0, 180); P.arc(9.8, 10, 7.4, 12, 318)
+def checkmark_seal(P):
+    for i in range(8):
+        P.arc(10 + 5.6 * math.cos(i * math.pi / 4), 10 + 5.6 * math.sin(i * math.pi / 4), 2.3, i * 45 - 85, 170)
+    P.poly([(7, 10.2), (9.2, 12.4), (13.2, 8)])
+def clock_history(P): P.arc(10, 10, 7, 210, 300); P.poly([(2, 5.5), (3.9, 6.6), (5.6, 4.9)]); P.poly([(10, 6), (10, 10), (13, 11.5)])

@@ -127,3 +127,17 @@ theatermasks
 tortoise
 inset.filled.bottomthird.rectangle
 menubar.dock.rectangle.badge.record
+airplayaudio
+at
+bell.badge.fill
+checkmark.seal
+clock.arrow.circlepath
+computermouse.fill
+dock.rectangle
+dot.radiowaves.right
+icloud.fill
+key.fill
+keyboard.fill
+menubar.rectangle
+touchid
+wallet.pass.fill

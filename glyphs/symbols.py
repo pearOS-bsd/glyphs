@@ -76,6 +76,10 @@ SHAPES = {
     "folder.badge.gearshape": O.folder_gear, "film.fill": M.film, "doc.fill": O.doc_text, "music.note.list": M.listing,
 }
 
+SHAPES.update({"dot.radiowaves.right": O.radiowaves_right, "dock.rectangle": O.dock_rect, "menubar.rectangle": O.menubar_rect, "key.fill": O.key_fill,
+               "keyboard.fill": O.keyboard_fill, "computermouse.fill": O.mouse_fill, "icloud.fill": M.cloud, "bell.badge.fill": M.bell, "printer.fill": M.printer,
+               "touchid": O.touchid, "wallet.pass.fill": O.wallet_pass_fill, "at": O.at_sign, "checkmark.seal": O.checkmark_seal,
+               "clock.arrow.circlepath": O.clock_history, "airplayaudio": O.airplay_audio})
 SHAPES.update({"bolt.fill": O.bolt_fill, "grid": M.grid, "battery.25percent": O.battery_25, "music": M.music_note, "news": O.news,
                "photos": O.photos, "siri": O.siri, "video": O.video, "rectangle.and.pencil.and.ellipsis": O.rect_pencil_ellipsis,
                "shazam.logo.fill": O.shazam_fill, "wrench.and.screwdriver.fill": O.wrench_screwdriver})
