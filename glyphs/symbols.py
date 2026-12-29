@@ -3,7 +3,7 @@
 # renditions of the catalog: weights 1 / 4 / 9 at glyph size 1, weight 4 at sizes 2 and 3.
 import math
 from collections import namedtuple
-from . import shapes_mayo as M, shapes_own as O, shapes_apps as A, shapes_apps2 as B
+from . import shapes_mayo as M, shapes_own as O, shapes_apps as A, shapes_apps2 as B, shapes_media as C
 from .draw import Pen
 
 Variant = namedtuple("Variant", "weight size svg metrics")
@@ -135,6 +135,10 @@ SHAPES.update({
     "theatermasks": B.theatermasks, "tortoise": B.tortoise, "inset.filled.bottomthird.rectangle": B.inset_filled_bottomthird_rectangle,
     "menubar.dock.rectangle.badge.record": B.menubar_dock_rectangle_badge_record,
 })
+
+# 2026-12-29: names logged by Preview and Photos (shapes_media.py)
+SHAPES.update(C.NAMES)
+SHAPES.setdefault("document.on.clipboard", SHAPES["doc.on.clipboard"])
 
 for _alias, _target in {"printer.fill": "printer", "printer.dotmatrix": "printer", "rotate.left": "arrow.counterclockwise"}.items():
     SHAPES.setdefault(_alias, SHAPES[_target])
