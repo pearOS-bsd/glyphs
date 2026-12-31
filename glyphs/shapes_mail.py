@@ -294,7 +294,44 @@ def scope(P): P.circle(10, 10, 6); P.line(10, 1.8, 10, 6.4); P.line(10, 13.6, 10
 def paragraph(P): P.dot(7.6, 6.6, 4); P.line(10, 3, 10, 17); P.line(14, 3, 14, 17); P.line(8, 3, 16, 3)
 
 
+# ---- the editor's ruler, lists and text tools
+def arrow_right_to_line(P): P.line(3, 10, 14, 10); _head(P, (14, 10), 0); P.line(17, 4.4, 17, 15.6)
+def arrow_backward_to_line(P): P.line(17, 10, 6, 10); _head(P, (6, 10), 180); P.line(3, 4.4, 3, 15.6)
+def bold_italic_underline(P):
+    P.line(2.4, 4, 2.4, 13); P.arc(2.4, 6.2, 2.2, -90, 180); P.arc(2.4, 10.7, 2.3, -90, 180)
+    P.line(11, 4, 9, 13); P.line(9.6, 4, 12.4, 4); P.line(7.6, 13, 10.4, 13)
+    P.line(14, 4, 14, 10.4); P.arc(16, 10.4, 2, 0, 180); P.line(18, 4, 18, 10.4); P.line(2, 17, 18, 17)
+def inset_filled_rectangle(P): P.rrect(2.2, 4, 15.6, 12, 2.2); P.fillrect(5, 6.8, 10, 6.4, 0.8)
+def list_dash_header(P):
+    P.rrect(2.4, 2.8, 15.2, 4.4, 1.2)
+    for y in (10.6, 13.8, 17): P.line(3, y, 5, y); P.line(8, y, 17, y)
+def photo_badge_search(P):
+    P.rrect(2, 3.4, 13.4, 11, 1.8); P.poly([(2.6, 12.6), (6.6, 8.6), (10.6, 12.6)]); P.dot(11.6, 6.8, 1.2)
+    P.dot(14.6, 14.2, 4.4); P.knock(); P.circle(14, 13.6, 2.6); P.line(15.9, 15.5, 18, 17.6)
+def compress_vertical(P):
+    P.rrect(3, 7.6, 14, 4.8, 1.2); P.line(10, 1.8, 10, 5.4); _head(P, (10, 5.4), 90, 2.2); P.line(10, 18.2, 10, 14.6); _head(P, (10, 14.6), -90, 2.2)
+def expand_vertical(P):
+    P.rrect(3, 7.6, 14, 4.8, 1.2); P.line(10, 5.6, 10, 2); _head(P, (10, 2), -90, 2.2); P.line(10, 14.4, 10, 18); _head(P, (10, 18), 90, 2.2)
+def square_arrow_down_on_square(P):
+    P.poly([(6, 6.4), (2.6, 6.4), (2.6, 17.4), (13.6, 17.4), (13.6, 14)]); P.rrect(6.4, 2.6, 11, 11, 1.6)
+    P.line(11.9, 4.8, 11.9, 11); _head(P, (11.9, 11), 90, 2.4)
+def text_page_search(P):
+    P.rrect(3, 2.4, 11.6, 15, 1.8)
+    for y in (6, 9): P.line(5.6, y, 12, y)
+    P.dot(14.4, 14.4, 4.4); P.knock(); P.circle(13.8, 13.8, 2.6); P.line(15.7, 15.7, 17.8, 17.8)
+def _a(P, x, y, w, h): P.poly([(x, y + h), (x + w / 2, y), (x + w, y + h)]); P.line(x + w * 0.22, y + h * 0.64, x + w * 0.78, y + h * 0.64)
+def characters(P): _a(P, 1.8, 4, 8, 12); _a(P, 11.4, 8, 6.6, 8)
+def characters_dotted_underline(P):
+    _a(P, 1.8, 2.6, 8, 11); _a(P, 11.4, 6.2, 6.6, 7.4)
+    for x in (2.6, 6.3, 10, 13.7, 17.4): P.dot(x, 17, 1.1)
+
+
 NAMES = {
+    "arrow.right.to.line": arrow_right_to_line, "arrow.forward.to.line": arrow_right_to_line, "arrow.backward.to.line": arrow_backward_to_line,
+    "bold.italic.underline": bold_italic_underline, "inset.filled.rectangle": inset_filled_rectangle, "list.dash.header.rectangle": list_dash_header,
+    "photo.badge.magnifyingglass": photo_badge_search, "rectangle.compress.vertical": compress_vertical, "rectangle.expand.vertical": expand_vertical,
+    "square.and.arrow.down.on.square": square_arrow_down_on_square, "text.page.badge.magnifyingglass": text_page_search,
+    "textformat.characters": characters, "textformat.characters.dottedunderline": characters_dotted_underline,
     "airplane.circle.fill": airplane_circle_fill, "app.badge": app_badge, "apple.intelligence": intelligence, "apple.writing.tools": writing_tools,
     "archivebox.fill": archivebox_fill, "arrow.trianglehead.2.clockwise": arrow_cycle, "arrow.trianglehead.2.clockwise.rotate.90": arrow_cycle,
     "arrow.trianglehead.counterclockwise": arrow_cycle_ccw, "arrow.up.bin": arrow_up_bin, "arrow.up.circle.badge.clock": clock_badge_up,
